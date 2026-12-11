@@ -4,6 +4,10 @@ All notable changes to `panorama_openedx_backend` are documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Use the standard AWS credential chain when either configured credential is empty or unset
+
 ## Version 21.0.0 (2026-04-02)
 
 - Upgrade to Ulmo
