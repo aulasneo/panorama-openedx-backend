@@ -1,0 +1,21 @@
+panorama_openedx_backend/views.py
+  s_f5c5665451c66a::t_65ba37f953a707 16,89-92,178-179,334-337
+panorama_openedx_backend/aws_sigv4_query/api.py
+  s_f5c5665451c66a::t_65ba37f953a707 14-20,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae6bc1c4ed1425a9d9b00384a7ef291009023104",
+  "prompts": {},
+  "sessions": {
+    "s_f5c5665451c66a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2650e-6086-7c30-b6b4-d53e1afd95e7",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Andrés González <andres@aulasneo.com>"
+    }
+  }
+}
