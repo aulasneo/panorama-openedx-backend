@@ -13,7 +13,7 @@ from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from panorama_openedx_backend.aws_sigv4_query.api import SigV4Request
+from panorama_openedx_backend.aws_sigv4_query.api import SigV4Request, credential_kwargs
 from panorama_openedx_backend.utils import (
     get_user_arn,
     get_user_dashboards,
@@ -86,8 +86,10 @@ def get_quicksight_dashboards(user):
     Get the dashboards of the logged-in user directly from Quicksight.
     """
     session = boto3.Session(
-        aws_access_key_id=settings.PANORAMA_AWS_ACCESS_KEY,
-        aws_secret_access_key=settings.PANORAMA_AWS_SECRET_ACCESS_KEY
+        **credential_kwargs(
+            getattr(settings, 'PANORAMA_AWS_ACCESS_KEY', None),
+            getattr(settings, 'PANORAMA_AWS_SECRET_ACCESS_KEY', None),
+        )
     )
 
     quicksight = session.client(
@@ -173,8 +175,8 @@ def make_signed_get(host: str, uri: str, user) -> dict:
     Use Signed V4 requests to make a signed call to an AWS API gateway.
     """
     sigv4_request = SigV4Request(
-        access_key=settings.PANORAMA_AWS_ACCESS_KEY,
-        secret_key=settings.PANORAMA_AWS_SECRET_ACCESS_KEY,
+        access_key=getattr(settings, 'PANORAMA_AWS_ACCESS_KEY', None),
+        secret_key=getattr(settings, 'PANORAMA_AWS_SECRET_ACCESS_KEY', None),
         region='us-east-1',
     )
 
@@ -329,8 +331,10 @@ class GetStudioEmbedUrl(APIView):
                 return Response({"error": "User ARN not assigned"}, status=400)
 
             session = boto3.Session(
-                aws_access_key_id=settings.PANORAMA_AWS_ACCESS_KEY,
-                aws_secret_access_key=settings.PANORAMA_AWS_SECRET_ACCESS_KEY
+                **credential_kwargs(
+                    getattr(settings, 'PANORAMA_AWS_ACCESS_KEY', None),
+                    getattr(settings, 'PANORAMA_AWS_SECRET_ACCESS_KEY', None),
+                )
             )
 
             quicksight = session.client(

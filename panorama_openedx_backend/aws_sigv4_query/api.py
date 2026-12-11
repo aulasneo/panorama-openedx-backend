@@ -11,6 +11,13 @@ from botocore.awsrequest import AWSRequest
 logger = logging.getLogger(__name__)
 
 
+def credential_kwargs(access_key, secret_key):
+    """Use explicit credentials only when both values are present."""
+    if access_key and secret_key:
+        return {'aws_access_key_id': access_key, 'aws_secret_access_key': secret_key}
+    return {}
+
+
 class SigV4Request:
     """
     Class to make Signed V4 requests to AWS API gateways.
@@ -24,9 +31,8 @@ class SigV4Request:
         self.region = region
 
         self.session = boto3.Session(
-            aws_access_key_id=access_key,
-            aws_secret_access_key=secret_key,
-            region_name=region
+            region_name=region,
+            **credential_kwargs(access_key, secret_key)
         )
 
     def get(self, host: str, uri: str, **params):
